@@ -44,11 +44,6 @@ __path_prepend $BREW_PREFIX/sbin
 __path_prepend $BREW_PREFIX/bin
 __path_prepend $HOME/.local/share/mise/shims
 
-# --- mise (always; sets up shell hooks) ---
-if type -q mise
-    mise activate fish | source
-end
-
 # macOS-only env
 if test "$SETUP_OS" = macos
     set -gx SCRCPY_SERVER_PATH /Applications/极空间.app/Contents/Resources/app.asar.unpacked/bin/platform-tools/scrcpy-server
@@ -98,6 +93,12 @@ if status is-interactive
     end
 
     set -gx GPG_TTY (tty)
+
+    # --- mise (interactive only; non-interactive shells use shims on PATH above,
+    # keeping `ssh -c` and `sftp` fast and free of hook/stdout side effects) ---
+    if type -q mise
+        mise activate fish | source
+    end
 
     # zoxide
     if type -q zoxide

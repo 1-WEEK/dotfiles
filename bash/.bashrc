@@ -33,9 +33,6 @@ path_append() {
 # true color
 export TERM="xterm-256color"
 
-# mise (always; matches zsh/fish)
-command -v mise >/dev/null 2>&1 && eval "$(mise activate bash)"
-
 # Keep PATH order explicit and synced with fish/zsh:
 # mise shims -> Homebrew -> user bins -> tool installs/system -> app-bundled tools.
 path_prepend "$HOME/.antigravity/antigravity/bin"
@@ -89,6 +86,12 @@ case $- in
         gnome-keyring-daemon --start --components=secrets --daemonize >/dev/null 2>&1
       fi
     fi
+
+    # mise (interactive only; non-interactive shells use shims on PATH above.
+    # Keeping activation inside *i* prevents infinite recursion on Debian where
+    # SSH_SOURCE_BASHRC sources .bashrc for `bash --noprofile -c` spawned by
+    # mise's `[env] _.source`.)
+    command -v mise >/dev/null 2>&1 && eval "$(mise activate bash)"
 
     # zoxide
     command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
