@@ -59,3 +59,9 @@ pipx = "latest"
 
 [bootstrap.hooks]
 pre-dotfiles = 'bash "$HOME/.dotfiles/setup/lib/mise-latest.sh" --verify && python3 "$HOME/.dotfiles/setup/preflight-dotfiles.py"'
+
+[env]
+# Nowledge Mem API key for mise-launched tools (the Lody daemon needs it to
+# resolve ${NMEM_API_KEY} in workspace MCP servers). Read dynamically from this
+# machine's nmem credential home; skipped cleanly when that file is absent.
+_.source = { path = "~/.dotfiles/mise/nmem-env.sh", redact = true }
